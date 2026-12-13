@@ -1,0 +1,122 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --orange-base: #DF4B18;
+    --orange-deep: #B83A12;
+    --orange-bright: #F05822;
+    --canvas-bg: #F5F4F0;
+    --surface-card: #FFFFFF;
+    --ink-primary: #0D0D0D;
+    --ink-muted: #5C5952;
+    --hairline: rgba(13, 13, 13, 0.12);
+    --grid-line: rgba(13, 13, 13, 0.08);
+    --grid-cross: rgba(13, 13, 13, 0.35);
+  }
+
+  .dark {
+    --canvas-bg: #0D0D0D;
+    --surface-card: #161616;
+    --ink-primary: #F5F4F0;
+    --ink-muted: #9D9890;
+    --hairline: rgba(255, 255, 255, 0.12);
+    --grid-line: rgba(255, 255, 255, 0.08);
+    --grid-cross: rgba(255, 255, 255, 0.3);
+  }
+
+  html {
+    background-color: var(--canvas-bg);
+    color: var(--ink-primary);
+    font-family: "Plus Jakarta Sans", "Helvetica Neue", Arial, sans-serif;
+    scroll-behavior: auto;
+    overflow-x: clip;
+    transition: background-color 200ms ease, color 200ms ease;
+  }
+
+  body {
+    background-color: var(--canvas-bg);
+    color: var(--ink-primary);
+    font-family: "Plus Jakarta Sans", "Helvetica Neue", Arial, sans-serif;
+    overflow-x: clip;
+  }
+}
+
+.font-display {
+  font-family: "Plus Jakarta Sans", "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: -0.04em;
+  word-spacing: 0.08em;
+}
+
+.font-sans-body {
+  font-family: "Plus Jakarta Sans", "Helvetica Neue", Arial, sans-serif;
+}
+
+.font-mono-tech {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+}
+
+/* Swiss architectural hero gradient with deep obsidian atmospheric depth and warm radiance */
+.hero-orange-canvas {
+  background:
+    radial-gradient(
+      circle at 74% 34%,
+      rgba(22, 24, 29, 0.22) 0%,
+      rgba(22, 24, 29, 0) 52%
+    ),
+    radial-gradient(
+      circle at 26% 72%,
+      rgba(22, 24, 29, 0.16) 0%,
+      rgba(223, 75, 24, 0) 46%
+    ),
+    radial-gradient(
+      circle at 50% 50%,
+      rgba(255, 118, 61, 0.32) 0%,
+      rgba(223, 75, 24, 0) 65%
+    ),
+    linear-gradient(135deg, #b83a12 0%, #df4b18 46%, #f05822 100%);
+}
+
+:focus-visible {
+  outline: 2px solid #df4b18;
+  outline-offset: 2px;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0d0d0d;
+}
+::-webkit-scrollbar-thumb {
+  background: #403d38;
+}
+
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Oliyad Abenet — AI Systems & Full-Stack Engineering",
+  "description": "Interactive portfolio showcasing production AI systems, multi-tenant ERP architecture, RAG pipelines, and 3D WebGL engineering by Oliyad Abenet.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
